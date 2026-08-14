@@ -1,0 +1,5 @@
+apiVersion: v2
+name: broken-pending-capacity
+description: Cenário de prática - pod nunca sai de Pending por resource request
+version: 0.1.0
+appVersion: "1.0"

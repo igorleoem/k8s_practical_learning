@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: shared-assets-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: manual
+  hostPath:
+    path: /mnt/shared-assets
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: shared-assets-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: manual
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shared-assets-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: shared-assets-app
+  template:
+    metadata:
+      labels:
+        app: shared-assets-app
+    spec:
+      containers:
+        - name: shared-assets-app
+          image: nginx:1.25
+          volumeMounts:
+            - name: assets
+              mountPath: /usr/share/nginx/html/assets
+      volumes:
+        - name: assets
+          persistentVolumeClaim:
+            claimName: shared-assets-pvc

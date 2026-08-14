@@ -1,0 +1,10 @@
+{{- if .Values.configMap.create }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.configMap.name }}
+data:
+{{- range $k, $v := .Values.configMap.data }}
+  {{ $k }}: {{ $v | quote }}
+{{- end }}
+{{- end }}

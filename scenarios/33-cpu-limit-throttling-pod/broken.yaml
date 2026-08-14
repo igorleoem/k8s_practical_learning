@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bursty-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bursty-api
+  template:
+    metadata:
+      labels:
+        app: bursty-api
+    spec:
+      containers:
+        - name: bursty-api
+          image: busybox
+          command:
+            - "sh"
+            - "-c"
+            - "while true; do timeout 2 sh -c 'i=0; while true; do i=$((i+1)); done'; sleep 3; done"
+          resources:
+            requests:
+              cpu: "50m"
+            limits:
+              cpu: "100m"
