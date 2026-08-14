@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: premium-cache
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: premium-cache
+  template:
+    metadata:
+      labels:
+        app: premium-cache
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: disktype
+                    operator: In
+                    values: ["ssd"]
+              - matchExpressions:
+                  - key: environment
+                    operator: In
+                    values: ["prod"]
+      containers:
+        - name: premium-cache
+          image: nginx:1.25

@@ -1,0 +1,76 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: analytics-ns
+  # falta o label "team: analytics" que a NetworkPolicy espera
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dashboard
+  namespace: analytics-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dashboard
+  template:
+    metadata:
+      labels:
+        app: dashboard
+    spec:
+      containers:
+        - name: dashboard
+          image: nginx:1.25
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: reporting-ns
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reports
+  namespace: reporting-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reports
+  template:
+    metadata:
+      labels:
+        app: reports
+    spec:
+      containers:
+        - name: reports
+          image: nginx:1.25
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reports-svc
+  namespace: reporting-ns
+spec:
+  selector:
+    app: reports
+  ports:
+    - port: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-analytics-only
+  namespace: reporting-ns
+spec:
+  podSelector:
+    matchLabels:
+      app: reports
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              team: analytics

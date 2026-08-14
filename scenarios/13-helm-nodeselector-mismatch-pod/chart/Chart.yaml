@@ -1,0 +1,5 @@
+apiVersion: v2
+name: broken-nodeselector
+description: Cenário de prática - nodeSelector aponta pra label que nenhum node tem
+version: 0.1.0
+appVersion: "1.0"

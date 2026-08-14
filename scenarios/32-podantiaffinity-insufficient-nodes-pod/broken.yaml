@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ha-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ha-api
+  template:
+    metadata:
+      labels:
+        app: ha-api
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: ha-api
+              topologyKey: "kubernetes.io/hostname"
+      containers:
+        - name: ha-api
+          image: nginx:1.25

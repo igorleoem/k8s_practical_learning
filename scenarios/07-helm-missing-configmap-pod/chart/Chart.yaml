@@ -1,0 +1,5 @@
+apiVersion: v2
+name: broken-configmap-app
+description: Cenário de prática - app referencia ConfigMap que não é criado
+version: 0.1.0
+appVersion: "1.0"

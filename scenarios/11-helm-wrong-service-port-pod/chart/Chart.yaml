@@ -1,0 +1,5 @@
+apiVersion: v2
+name: broken-service-port
+description: Cenário de prática - Service aponta pra porta que o container não escuta
+version: 0.1.0
+appVersion: "1.0"

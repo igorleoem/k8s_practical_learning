@@ -1,0 +1,10 @@
+replicaCount: 1
+image: nginx:1.25
+containerPort: 80
+startupDelaySeconds: 8
+livenessProbe:
+  path: /
+  port: 80
+  initialDelaySeconds: 0
+  periodSeconds: 2
+  failureThreshold: 1

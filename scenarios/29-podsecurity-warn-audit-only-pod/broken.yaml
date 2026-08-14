@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-growth
+  labels:
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/warn-version: latest
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: growth-worker
+  namespace: team-growth
+spec:
+  containers:
+    - name: growth-worker
+      image: nginx:1.25

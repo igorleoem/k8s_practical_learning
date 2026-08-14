@@ -1,0 +1,5 @@
+apiVersion: v2
+name: broken-liveness
+description: Cenário de prática - liveness probe mata o container antes dele terminar de subir
+version: 0.1.0
+appVersion: "1.0"
